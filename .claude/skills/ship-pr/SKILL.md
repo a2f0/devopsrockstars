@@ -76,7 +76,10 @@ command, so they can be found and stopped.
    still runs on the new HEAD.
 4. Run `agent-tool branch push <reviewed-head> --remote <remote>` through
    normal hooks; it verifies local and remote identity afterward. If a hook
-   changed content or HEAD, review that result.
+   changed content or HEAD, review that result. When the `binaries` guard
+   refuses a file, stop and ask the user: `binaries.allow` holds the paths
+   the user chose, so add one only when the user names it, and ship that
+   addition in its own PR before the files it allows.
    Open the PR using the open-pr skill, or update the existing PR as needed.
 5. Allow configured review bots time to respond, then use
    `agent-tool pr threads list` to fetch review threads and all comments. Follow repository policy for feedback: fix valid findings,
@@ -99,15 +102,22 @@ command, so they can be found and stopped.
    version policy. When versions are managed,
    `agent-tool versions check <live-base-oid>` must pass. Use the squash-merge
    skill to merge the exact reviewed HEAD.
-6. After confirmed MERGED, follow the reset skill: run
-   `agent-tool repo cleanup <PR-number> <reviewed-head> --apply` to return to the
-   updated default branch and prune the shipped feature branch, honoring
-   stronger repository cleanup rules. Never prune with raw `git branch -D` or
-   `git push --delete`: the cleanup command checks the merge and both refs
-   first, and harness command guards prompt for raw force deletes. If the user requested keep-branch, preserve
-   both feature refs. Check the cleanup receipt and verify the local feature ref
-   is absent unless preserved; report incomplete cleanup explicitly. Apply
-   documented dependency/hook setup.
+6. After confirmed MERGED, follow the [reset skill](../reset/SKILL.md): if an
+   ephemeral linked worktree created for this work checks out the shipped
+   feature branch (and the user did not ask to keep the branch or checkout),
+   follow `reset`'s preview-then-remove flow in the main checkout (dry-run
+   `repo cleanup` and main-checkout `teardown` clean on the default branch, plus
+   every worktree safety gate, before `worktree remove` and
+   `repo cleanup <PR-number> <reviewed-head> --apply`, as an explicit exception
+   to waiting for steps 7–8); otherwise run
+   `agent-tool repo cleanup <PR-number> <reviewed-head> --apply` directly to
+   return to the updated default branch and prune the shipped feature branch,
+   honoring stronger repository cleanup rules. Never prune with raw
+   `git branch -D` or `git push --delete`: the cleanup command checks the merge
+   and both refs first, and harness command guards prompt for raw force deletes.
+   If the user requested keep-branch, preserve both feature refs. Check the
+   cleanup receipt and verify the local feature ref is absent unless preserved;
+   report incomplete cleanup explicitly. Apply documented dependency/hook setup.
 7. When the project publishes npm packages, use `agent-tool release verify
    <package> <version> <merge-oid> --workflow <publish-workflow>` to verify the
    exact workflow and tarball, allowing registry propagation time. When the
@@ -125,14 +135,22 @@ command, so they can be found and stopped.
 
 Before the final report, run `agent-tool teardown` in each repository this work
 touched. Stop what the work started (`teardown --apply`, `proc stop`), stop any
-untracked process it started, and remove worktrees it added. Report what
-remains and why; the work is not done while teardown fails for anything it
-started.
+untracked process it started, and remove any detached scratch worktrees this
+work added (such as baseline or measurement checkouts that hold no branch work)
+after checking all safety gates in the [reset skill](../reset/SKILL.md). Once
+shipping has succeeded (merged, feature refs pruned, release/deploy and base-health verified), prune any remaining
+ephemeral checkouts this session created — linked worktrees and named,
+non-numbered task clones such as `<repo>-issue<N>` or `<repo>-<slug>`, plus any
+temporary sibling runtime directory created strictly for them — following the
+safety gates, removal commands, and standing/numbered-checkout exclusions
+(`<repo>`, `<repo>2`, `<repo>3`, ..., `checkouts/<name>`) in `reset` (unless
+the user asked to keep them). Report what remains and why; the work is not done
+while teardown fails for anything it started.
 
 Never infer a clean review from process success alone, or carry a review to a
 HEAD that `review carry` does not accept. Do not weaken configured CI policy to
 get a merge through. If a step fails, preserve useful intermediate work and report the concrete
 remaining issue. Report PR link, merged commit, review verdict, validation, final
 checkout state, the base's health at the start and end and anything repaired or
-hardened, the teardown result, and whether the shipped local branch was pruned
-or preserved.
+hardened, the teardown result, any ephemeral checkouts pruned or preserved, and
+whether the shipped local branch was pruned or preserved.
