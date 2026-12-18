@@ -81,6 +81,9 @@ command, so they can be found and stopped.
    the user chose, so add one only when the user names it, and ship that
    addition in its own PR before the files it allows.
    Open the PR using the open-pr skill, or update the existing PR as needed.
+   Do not write review round counts or verdicts into the PR body by hand: `pr open`
+   appends the structured review summary block from the local review ledger and
+   `pr merge` refreshes it in place after confirming `MERGED`.
 5. Allow configured review bots time to respond, then use
    `agent-tool pr threads list` to fetch review threads and all comments. Follow repository policy for feedback: fix valid findings,
    reply with `pr threads reply <comment-id>` (body file or stdin), and use
@@ -132,6 +135,22 @@ command, so they can be found and stopped.
    status is `no-ci`, report that and stop waiting. A failure there belongs to
    this session: fix it forward through this workflow before reporting the
    work done.
+
+When the change stops being needed at any step, such as when another session
+already shipped or opened the same fix or the user withdraws it, do not leave
+its branch behind, whether or not it was pushed or has a PR. Two sessions that
+each yield to the other would lose the change, so yield to a fix that is still
+open only when its PR is older (lower-numbered) than yours or yours has none;
+when that is unclear, ask the user. Write why to a
+file, naming what superseded it (`Superseded by #<number>`), and preview
+`agent-tool branch abandon <branch> <head> --body-file <file>`, then run it
+with `--apply` (both ask for approval, since permission rules cannot tell a
+preview from `--apply`): it closes the branch's open PR with that comment, deletes the
+branch on GitHub and here at exactly that head, and, when the checkout holds
+the branch, returns it to the updated default branch. Report the abandoned branch and what superseded it.
+`agent-tool branch prune` lists branches earlier work left on GitHub, and with
+`--apply` deletes those whose PR merged or closed at their tip, whoever owns
+them; run `--apply` only when the user asks for it.
 
 Before the final report, run `agent-tool teardown` in each repository this work
 touched. Stop what the work started (`teardown --apply`, `proc stop`), stop any
