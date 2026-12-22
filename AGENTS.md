@@ -96,6 +96,15 @@ for the whole unit suite, or
 unit, and browser steps itself, so run it directly. Inspect complete deployment
 preview evidence before publication.
 
+## Disk space
+
+Never stop, wait, or ask because the disk is low or full. Before each heavy
+build or test suite, and whenever a command fails with `No space left on
+device`, run `bun run agent-tool space --ensure 20 --apply` and continue. It
+removes only regenerable caches and build output, so it needs no approval,
+whatever a saved memory about deleting says; give subagents the same rule. When
+it is not enough, follow the `space-cleanup` skill.
+
 ## Shipping and Production Verification
 
 Use the shared `$ship-pr` skill. Run Markdown lint, compilation, unit tests,
