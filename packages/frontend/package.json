@@ -15,7 +15,7 @@
     "deploy:prod": "bun ../../scripts/deploy/deploy.ts prod --worker=frontend"
   },
   "devDependencies": {
-    "@types/three": "0.186.0",
+    "@types/three": "0.188.0",
     "expect-webdriverio": "8.0.0",
     "webdriverio": "10.1.0"
   },
@@ -30,6 +30,6 @@
     "react-router": "8.5.5",
     "react-svg": "19.2.12",
     "styled-components": "6.7.0",
-    "three": "0.186.1"
+    "three": "0.188.0"
   }
 }

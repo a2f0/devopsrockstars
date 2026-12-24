@@ -86,9 +86,7 @@ function studioEnvironment(renderer: WebGLRenderer) {
 
   const generator = new PMREMGenerator(renderer);
   try {
-    return generator.fromScene(studio, 0, 0.1, 100, {
-      size: 64,
-    });
+    return generator.fromScene(studio, 0, 0.1, 100);
   } finally {
     generator.dispose();
     for (const item of materials) item.dispose();
