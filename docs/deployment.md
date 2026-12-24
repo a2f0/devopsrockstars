@@ -222,7 +222,10 @@ before it publishes the version that uses them. Cloudflare's servers still chang
 over at [slightly different moments](https://developers.cloudflare.com/workers/static-assets/routing/advanced/gradual-rollouts/),
 so right after a deployment a page can ask a server on the other release for a
 file and get a 404. Only the files in a release may be stored for a year; any
-other `/assets/` URL is sent with `no-store`, so reloading recovers. Before
+other `/assets/` URL is sent with `no-store`, so reloading recovers. In
+two deployments measured from one location, 8 of 668 requests in production
+failed, the last after 19 seconds, and 8 of 702 on staging, the last after 29.
+That is accepted: avoiding it would mean publishing twice per deployment. Before
 smoke-testing, wait until every `/assets/` file that the new pages use returns 200.
 
 See [Cloudflare setup](#cloudflare-setup) for Cloudflare provisioning,
