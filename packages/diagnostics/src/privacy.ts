@@ -1,4 +1,10 @@
-import type {DataCollection, ErrorEvent, Event, StackFrame} from '@sentry/core';
+import type {
+  DataCollection,
+  ErrorEvent,
+  Event,
+  ExhaustiveDataCollection,
+  StackFrame,
+} from '@sentry/core';
 import {type DiagnosticsConfig, siteOriginMatches} from './config';
 
 export type ErrorSource =
@@ -46,6 +52,8 @@ const errorTypes = new Set([
   'AggregateError',
 ]);
 
+// Collect nothing. `satisfies` fails the build when an SDK update adds a
+// category, so each one is turned off on purpose instead of defaulting on.
 export function privateDataCollection(): DataCollection {
   return {
     userInfo: false,
@@ -54,12 +62,13 @@ export function privateDataCollection(): DataCollection {
     httpBodies: [],
     urlQueryParams: false,
     genAI: {inputs: false, outputs: false},
+    mcp: {inputs: false, outputs: false},
     databaseQueryData: false,
     queues: false,
     graphQL: {document: false, variables: false},
     stackFrameVariables: false,
     frameContextLines: 0,
-  };
+  } satisfies ExhaustiveDataCollection;
 }
 
 function safeFrame(
