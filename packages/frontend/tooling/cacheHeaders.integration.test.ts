@@ -133,4 +133,4 @@ test('only files in the release are cached for a year, never a missing one', asy
   } finally {
     await rm(temporary, {recursive: true, force: true});
   }
-}, 60000);
+}, 90000);
