@@ -17,7 +17,7 @@ a reported coverage limit, never a reason to downgrade newer installed versions.
 ## Compatibility constraints
 
 - Read current pins from workspace manifests, `bun.lock`, and tool configuration.
-  Bun 1.4 selects lockfile format 3 only when nested owner overrides need it;
+  Bun selects lockfile format 3 only when nested owner overrides need it;
   removing the last nested override can legitimately restore format 2. Confirm
   the pinned binary and an unchanged frozen install instead of hand-editing the
   lock version. See [Bun overrides](https://bun.sh/docs/pm/overrides).
@@ -76,44 +76,35 @@ candidate locks, including development and native dependencies. The existing
 production-critical CI audit is retained; it does not cover all tooling findings.
 Record unavailable audit refreshes and unresolved findings in the upgrade PR.
 
-Markdownlint CLI2 now selects Smol-TOML 1.9.1 directly, so the previous
-exact-owner override is unnecessary. Its parser still returns null-prototype
-objects, and `markdownlint@0.42.0.patch` preserves nested rule options that the
-library otherwise silently drops. The actual CLI regression proves custom
-limits and disabled rules fail without the patch and pass with it; glob ignores
-and malformed configuration retain their behavior. The repository's lint config
-is JSONC; the TOML checks safeguard the installed CLI's supported config path.
-Remove the patch when upstream preserves these options and the actual CLI tests
-pass unpatched. Review on the next owner release or by **2026-11-07**.
+Wrangler 4.151.2 is retained because every later release refuses to run local
+development under Bun. [Wrangler 4.151.3](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.151.3)
+added the refusal, and the real local Worker then returns HTTP 503. It waits on
+[oven-sh/bun#39247](https://github.com/oven-sh/bun/issues/39247). Keep 4.151.2
+with its Miniflare Undici transport patch until upstream supports this runtime or
+a separately reviewed toolchain migration is validated. The local Worker/proxy
+unit regression must pass before lifting this hold; recheck on the next
+Wrangler/Bun release or by **2027-02-07**. A successful deployment dry-run alone
+does not establish local compatibility.
 
-Wrangler 4.151.2 is retained because 4.151.3 rejects the pinned Bun runtime.
-[Wrangler 4.151.3](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.151.3)
-adds an unconditional Bun request-forwarding rejection: the real local Worker
-returns HTTP 503. Keep 4.151.2 with its Miniflare Undici transport patch until
-upstream supports this runtime or a separately reviewed toolchain migration is
-validated. The local Worker/proxy unit regression must pass before lifting this
-hold; recheck on the next Wrangler/Bun release or by **2026-11-07**. A successful
-deployment dry-run alone does not establish local compatibility.
+`@sentry/cli` stays on version 3. Version 4 is a deprecated alias of the new
+`sentry` package: it drops the `--validate` and `--strict` upload checks that
+`scripts/deploy/sentryMaps.ts` relies on, and rewrites the uploaded files unless
+told not to. Moving needs a replacement for both checks and a real upload to
+staging. Review by **2027-02-07**.
 
 Biome's new Markdown and YAML formatters remain disabled: Markdownlint and the
 existing YAML hooks own those formats. Generated Wrangler files and installed
 agent skills are excluded from Biome, while the dedicated skill check remains
 mandatory.
 
-The exact-owner `markdownlint@0.42.0` override selects RE2JS 2.8.7 for
-[GHSA-gg6h-894w-4m9c](https://github.com/advisories/GHSA-gg6h-894w-4m9c).
-Keep the smallest fixed patch rather than forcing the unrelated latest minor.
-Validate the actual CLI, TOML regression, and owner-resolved lookbehind matcher;
-remove this override when Markdownlint selects a fixed compatible version.
-The override-parent regression requires a fresh review when the owner changes.
-
 The exact `cheerio@1.2.0` and `miniflare@5.20261019.0-beta` owners pin
-vulnerable Undici 7 releases. Their scoped overrides select 7.30.1, the supported
-7.x [security release](https://github.com/nodejs/undici/releases/tag/v7.30.1),
-without changing other Undici major lines. Keep Miniflare's installed-transport
+vulnerable Undici 7 releases. Their scoped overrides select 7.30.5, which has the
+fixes from the 7.x [security release](https://github.com/nodejs/undici/releases/tag/v7.30.4),
+without changing other Undici major lines. `bun audit` does not list all of those
+advisories, so check Undici's own releases too. Keep Miniflare's installed-transport
 patch and verify actual Worker/proxy, D1, diagnostics and full browser integrations.
 Remove these overrides when each owner selects a fixed compatible transport;
-recheck on the next owner release or by **2026-11-07**.
+recheck on the next owner release or by **2027-02-07**.
 
 The Braces hold is removed because
 [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm)
@@ -125,11 +116,12 @@ advisories and owner releases during each upgrade.
 
 | Locked dependency | Owning path and exposure | Fix or hold |
 | --- | --- | --- |
-| Glob 13.0.6 | WebdriverIO → @wdio/config; browser-test file discovery | [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), moderate; fixed in 14.0.2, outside the owner's range. Preserve test discovery and cancellation semantics when the owner adopts the next major. |
-| Minimatch 10.2.6 | Glob and readdir-glob; browser-tooling patterns | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), moderate; fixed in 11.0.1, outside both owners' ranges. Do not accept untrusted glob patterns or force a cross-major override. |
+| css-what 6.2.2, DomUtils 3.2.2, parse5 7.3.0 | WebdriverIO → Cheerio 1.2.0; browser tests read only this site's pages | [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) and [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84), high, with eight more; fixed in css-what 8.1.0, DomUtils 4.1.0 and parse5 8.1.1. Cheerio pins the older majors exactly. |
+| ws 8.21.0 and 8.22.0 | Miniflare, for local Workers, and WebdriverIO; both connect only to this machine | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), high; fixed in 8.23.0. Miniflare pins 8.21.0 exactly and moves with the Wrangler hold. Updating WebdriverIO's copy alone makes Bun share Miniflare's older one. |
+| Minimatch 10.2.6 | WebdriverIO → Archiver → readdir-glob 3.0; browser-tooling patterns | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4), moderate; fixed in 11.0.8, which readdir-glob's exact pin excludes. Do not accept untrusted glob patterns or force a cross-major override. |
 | KaTeX 0.16.47 | Markdownlint → Micromark Math 3.1; Markdown tooling, outside the deployed app | [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7), low; fixed in 0.18.2. Exploitation requires existing prototype pollution; the pinned owner needs tested compatibility before replacing its renderer. |
 
-Repository maintainers review each hold by **2026-11-07**, on the owning
+Repository maintainers review each hold by **2027-02-07**, on the owning
 dependency's next release, or when the blocked validation becomes available,
 whichever happens first. Remove a hold when the owner selects a fixed compatible
 graph and its actual CLI, browser or native integration passes. Scope overrides

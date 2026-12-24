@@ -109,6 +109,21 @@ test('only files in the release are cached for a year, never a missing one', asy
           missing,
           'no-store',
         ]);
+      // Opening a missing file directly, or asking again with the ETag of a 404
+      // that the browser kept, must not bring the year-long rule back.
+      const missing = new URL('/assets/chunk-00000000.js', url);
+      const opened = await fetch(missing, {
+        headers: {'Sec-Fetch-Mode': 'navigate'},
+      });
+      await opened.arrayBuffer();
+      expect(opened.status).toBe(404);
+      expect(opened.headers.get('Cache-Control')).toBe('no-store');
+      const etag = opened.headers.get('ETag');
+      if (!etag) throw new Error('The 404 page has no ETag to ask again with.');
+      const again = await fetch(missing, {headers: {'If-None-Match': etag}});
+      await again.arrayBuffer();
+      expect(again.status).toBe(304);
+      expect(again.headers.get('Cache-Control')).toBe('no-store');
       // Every other URL keeps its name between releases, so found or missing it
       // is checked again each time.
       for (const file of files.filter(name => /\.(?:js|css|svg)$/u.test(name)))

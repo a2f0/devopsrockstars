@@ -63,10 +63,7 @@ export interface CreateCheckoutResponse {
 }
 
 export type StoreOrderStatus =
-  | 'creating_payment'
-  | 'awaiting_payment'
-  | 'paid'
-  | 'canceled';
+  'creating_payment' | 'awaiting_payment' | 'paid' | 'canceled';
 
 export interface StoreOrderResponse {
   readonly currency: string;

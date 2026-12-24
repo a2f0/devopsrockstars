@@ -71,28 +71,19 @@ test('Markdownlint resolves the fixed Smol-TOML parser', async () => {
 });
 
 test.each([
-  ['markdownlint', 're2js', '2.8.7'],
-  ['cheerio', 'undici', '7.30.1'],
-  ['miniflare', 'undici', '7.30.1'],
-])(
-  '%s resolves its fixed %s transport or matcher',
-  async (owner, name, version) => {
-    const source = await Bun.file(
-      new URL('../../bun.lock', import.meta.url)
-    ).text();
-    const lockfile = Bun.JSONC.parse(source) as {
-      packages: Record<string, [string, ...unknown[]]>;
-    };
-    // Undici has multiple major lines; losing this explicit owner entry must
-    // fail rather than silently checking a different owner's hoisted version.
-    if (name === 'undici') {
-      expect(lockfile.packages[`${owner}/${name}`]).toBeDefined();
-    }
-    const resolved =
-      lockfile.packages[`${owner}/${name}`] ?? lockfile.packages[name];
-    expect(resolved?.[0]).toBe(`${name}@${version}`);
-  }
-);
+  ['cheerio', 'undici', '7.30.5'],
+  ['miniflare', 'undici', '7.30.5'],
+])('%s resolves its fixed %s transport', async (owner, name, version) => {
+  const source = await Bun.file(
+    new URL('../../bun.lock', import.meta.url)
+  ).text();
+  const lockfile = Bun.JSONC.parse(source) as {
+    packages: Record<string, [string, ...unknown[]]>;
+  };
+  // Undici has multiple major lines; losing this explicit owner entry must
+  // fail rather than silently checking a different owner's hoisted version.
+  expect(lockfile.packages[`${owner}/${name}`]?.[0]).toBe(`${name}@${version}`);
+});
 
 test.each([
   ['Miniflare', '../../package.json', 'wrangler/package.json', 'miniflare'],
@@ -109,7 +100,7 @@ test.each([
     ).json()) as {
       version: string;
     };
-    expect(installed.version).toBe('7.30.1');
+    expect(installed.version).toBe('7.30.5');
   }
 );
 
