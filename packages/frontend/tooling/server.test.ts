@@ -172,7 +172,7 @@ test('each environment serves the skyline viewer assets', async () => {
       '/static/skyline/skyline-3d.html',
       '/static/skyline/skyline-3d.js',
       '/static/skyline/models/crain-geographic.js',
-      '/static/skyline/vendor/three-r186.js',
+      '/static/skyline/vendor/three-r188.js',
       '/static/skyline/stars.svg',
     ]) {
       const response = await fetch(new URL(pathname, server.url));

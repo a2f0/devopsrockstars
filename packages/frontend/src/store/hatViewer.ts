@@ -86,9 +86,8 @@ function studioEnvironment(renderer: WebGLRenderer) {
 
   const generator = new PMREMGenerator(renderer);
   try {
-    return generator.fromScene(studio, 0, 0.1, 100, {
-      size: 64,
-    });
+    // three.js renders at least 256 pixels a side, even if asked for fewer.
+    return generator.fromScene(studio, 0, 0.1, 100);
   } finally {
     generator.dispose();
     for (const item of materials) item.dispose();
