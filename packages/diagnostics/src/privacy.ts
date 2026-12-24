@@ -8,11 +8,7 @@ import type {
 import {type DiagnosticsConfig, siteOriginMatches} from './config';
 
 export type ErrorSource =
-  | 'react'
-  | 'unhandled-error'
-  | 'unhandled-rejection'
-  | 'request'
-  | 'scheduled';
+  'react' | 'unhandled-error' | 'unhandled-rejection' | 'request' | 'scheduled';
 export type Operation =
   | 'storefront'
   | 'checkout'

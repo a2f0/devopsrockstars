@@ -16,8 +16,8 @@
   },
   "devDependencies": {
     "@types/three": "0.188.0",
-    "expect-webdriverio": "8.0.0",
-    "webdriverio": "10.1.0"
+    "expect-webdriverio": "8.1.0",
+    "webdriverio": "10.2.0"
   },
   "dependencies": {
     "@a2f0/ct-client": "0.1.8",
