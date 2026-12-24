@@ -770,7 +770,7 @@ describe('staging 3D skyline', () => {
                 pathname.startsWith('/static/skyline/vendor/')
               )
           ),
-          ['/static/skyline/vendor/three-r186.js']
+          ['/static/skyline/vendor/three-r188.js']
         );
         assert.deepStrictEqual(
           (await probedMessages()).filter(message =>

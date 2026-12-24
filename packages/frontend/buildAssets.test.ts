@@ -258,8 +258,13 @@ test('only Home preloads the skyline viewer and paints its silhouette before scr
     )
   );
   // The page shares its own three.js, so the assets' engine copy never loads.
+  // Its small loader does, which proves these names still match the release.
   assert.ok(
-    preloads.every(link => !link.includes('three-r186.bundle.js')),
+    preloads.some(link => /\/vendor\/three-r\d+\.js"/u.test(link)),
+    'Home must preload the engine loader'
+  );
+  assert.ok(
+    preloads.every(link => !/three-r\d+\.bundle\.js/u.test(link)),
     'Home must not preload the vendored engine'
   );
   assert.match(

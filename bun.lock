@@ -41,7 +41,7 @@
       "version": "0.1.2",
       "dependencies": {
         "@a2f0/ct-client": "0.1.8",
-        "@a2f0/skyline": "0.2.87",
+        "@a2f0/skyline": "0.2.88",
         "@devopsrockstars/diagnostics": "workspace:*",
         "@devopsrockstars/shared-types": "workspace:*",
         "@stripe/stripe-js": "10.5.1",
@@ -85,7 +85,7 @@
 
     "@a2f0/ct-client": ["@a2f0/ct-client@0.1.8", "", {}, "sha512-0ZdCE7s9VWwXIo1AjC15GbluWsO9lNpoTs1EU6c2Y2yUu+Jk8dAOLIFhzXJlRhThDq80AxdiW9xQtMBZ796hrg=="],
 
-    "@a2f0/skyline": ["@a2f0/skyline@0.2.87", "", { "dependencies": { "@a2f0/ct-client": "0.1.7", "@types/three": "0.186.0" }, "peerDependencies": { "three": "~0.186.0" }, "optionalPeers": ["three"] }, "sha512-hNbywa2rhq+/zPHlgPmHsSJoCSNaTkt68o5mUYPPX+9tlcyx8mdRMk+W5pGXlHTf34jvlXY3ZdXMIV7vMCFTDg=="],
+    "@a2f0/skyline": ["@a2f0/skyline@0.2.88", "", { "dependencies": { "@a2f0/ct-client": "0.1.8", "@types/three": ">=0.186.0 <0.189.0" }, "peerDependencies": { "three": ">=0.186.0 <0.189.0" }, "optionalPeers": ["three"] }, "sha512-hHS+mL97ZrTU7ROZVX9O/MfSoWTocj6eM2HdffM1U26Ol29TQUtrec6Q4GSF2FnKvVYU3TGd8TikwK16UgU2tw=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "7.29.7", "js-tokens": "4.0.0", "picocolors": "1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
@@ -1126,8 +1126,6 @@
     "zip-stream": ["zip-stream@7.0.5", "", { "dependencies": { "compress-commons": "7.0.1", "normalize-path": "3.0.0", "readable-stream": "4.7.0" } }, "sha512-dSvYKdvLsAHCDqPOhIwk/q5CvuWtTB3Dgpoe0uVEFjTzIOAmsQpprX25InCvrvJsirEbu1OHyy67n/kAj1Sw/w=="],
 
     "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
-
-    "@a2f0/skyline/@a2f0/ct-client": ["@a2f0/ct-client@0.1.7", "", {}, "sha512-43oR0r9whel+A+zfKDMb+8zHZRfl+XR4OjN9wCGDXoiRFkkui/XsMHc34lHck+mwX3IEekgHO5cw4lw7okLa1g=="],
 
     "@img/sharp-wasm32/@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "2.8.1" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
