@@ -43,12 +43,15 @@ a reported coverage limit, never a reason to downgrade newer installed versions.
   enables uploads by default; tool updates must preserve the existing policy.
 - Update `@sentry/browser` and `@sentry/core` together. A type error in
   `privateDataCollection` means the SDK added a data category: turn it off there.
-  Recheck the allowlist and transport tests, `@sentry/core/server` import, and
-  pinned `@sentry/cli` compatibility whenever the SDK changes. Verify actual
-  browser and Worker reporting and private source-map uploads before shipping.
+  Nothing flags the other private client options in `browser.ts` and `server.ts`,
+  so recheck those by hand, along with the allowlist and transport tests,
+  `@sentry/core/server` import, and pinned `@sentry/cli` compatibility whenever
+  the SDK changes. Verify actual browser and Worker reporting and private
+  source-map uploads before shipping.
 - `@stripe/stripe-js` majors select the Stripe.js release train that the checkout
-  loads. Stripe recommends the same train for `STRIPE_API_VERSION` in
-  `packages/backend/src/stripe.ts` ([versioning](https://docs.stripe.com/sdks/stripejs-versioning)).
+  loads, now `endive`. Stripe recommends the same train for `STRIPE_API_VERSION`
+  in `packages/backend/src/stripe.ts` ([versioning](https://docs.stripe.com/sdks/stripejs-versioning)),
+  which is still on `clover`. Moving it is a separate change to the payment API.
   The browser suite stubs Stripe, so check payment changes with test cards on staging.
 - WebdriverIO 10 and expect-webdriverio 8 must move together. Use
   `setDefaultOptions` and selectors that identify a single element; strict `$`
