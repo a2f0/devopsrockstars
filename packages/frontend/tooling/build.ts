@@ -171,9 +171,12 @@ export async function bundleFrontend({
       '/sitemap.xml',
       new Blob([sitemapXml(pages)], {type: 'application/xml'})
     );
+  const bundles = [...assets.keys()].filter(
+    url => url.startsWith('/assets/') && !url.endsWith('.map')
+  );
   assets.set(
     '/_headers',
-    new Blob([headersFile(environment)], {type: 'text/plain'})
+    new Blob([headersFile(environment, bundles)], {type: 'text/plain'})
   );
   assets.set(
     '/feature-flags.json',

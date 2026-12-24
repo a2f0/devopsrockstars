@@ -31,12 +31,14 @@ function tagContent(head: string, attribute: string, name: string) {
   )?.[1];
 }
 
+const bundles = ['/assets/index-a1b2c3d4.js', '/assets/chunk-e5f6a7b8.js'];
+
 test('production invites crawlers everywhere but the admin and skyline viewer copies', () => {
   assert.equal(
     robotsTxt(production),
     'User-agent: *\nAllow: /\n\nSitemap: https://devopsrockstars.com/sitemap.xml\n'
   );
-  const rules = headersFile(production).trimEnd().split('\n\n');
+  const rules = headersFile(production, bundles).trimEnd().split('\n\n');
   assert.doesNotMatch(rules[0] ?? '', /X-Robots-Tag/u);
   // The skyline package's viewer pages and assets, copied to /static/skyline/,
   // follow the package's own host, which keeps them all out of search.
@@ -62,9 +64,15 @@ test('production invites crawlers everywhere but the admin and skyline viewer co
 test('staging refuses indexing in the document and headers but stays crawlable', () => {
   // Blocking the crawl would hide the noindex from crawlers.
   assert.equal(robotsTxt(staging), 'User-agent: *\nAllow: /\n');
-  assert.match(headersFile(staging), /^ {2}X-Robots-Tag: noindex, nofollow$/mu);
+  assert.match(
+    headersFile(staging, bundles),
+    /^ {2}X-Robots-Tag: noindex, nofollow$/mu
+  );
   // Only the /* rule: a second matching rule would send the header twice.
-  assert.equal(headersFile(staging).match(/X-Robots-Tag/gu)?.length, 1);
+  assert.equal(
+    headersFile(staging, bundles).match(/X-Robots-Tag/gu)?.length,
+    1
+  );
   for (const candidate of [...allPages, notFoundPage]) {
     const head = pageHead(candidate, staging);
     assert.equal(
@@ -227,19 +235,29 @@ test('the sitemap lists only indexable canonical URLs', () => {
   assert.doesNotMatch(sitemapXml(allPages), /admin|checkout|receipt/u);
 });
 
-test('content-hashed bundles are cached immutably in every environment', () => {
-  for (const headers of [headersFile(production), headersFile(staging)]) {
-    assert.match(headers, /^\/\*$/mu);
+test('only the named bundles are cached for a year', () => {
+  for (const environment of [production, staging] as const) {
+    const rules = headersFile(environment, bundles).trimEnd().split('\n\n');
     assert.match(
-      headers,
-      /^ {2}Cache-Control: public, no-cache, must-revalidate$/mu
+      rules[0] ?? '',
+      /^\/\*\n {2}Cache-Control: public, no-cache, must-revalidate$/mu
     );
-    assert.match(headers, /^\/assets\/\*$/mu);
-    assert.match(
-      headers,
-      /^ {2}Cache-Control: public, max-age=31536000, immutable$/mu
+    assert.ok(
+      rules.includes('/assets/*\n  ! Cache-Control\n  Cache-Control: no-store')
+    );
+    assert.deepEqual(
+      rules.filter(rule => rule.includes('immutable')),
+      bundles.map(
+        url =>
+          `${url}\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable`
+      )
     );
   }
+});
+
+test('more header rules than Cloudflare reads fail the build', () => {
+  const many = Array.from({length: 100}, (_, i) => `/assets/chunk-${i}.js`);
+  assert.throws(() => headersFile(staging, many), /102 rules/u);
 });
 
 test('only Home preloads the skyline viewer and paints its silhouette before scripts', async () => {
