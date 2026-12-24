@@ -76,13 +76,24 @@ const productionNoindexPaths = [
   '/static/skyline/*',
 ] as const;
 
+// Cloudflare ignores rules past this many instead of failing the deployment.
+const maxHeaderRules = 100;
+
 // Cloudflare Workers Static Assets reads this file from the build root.
 // Everything but the content-hashed bundles has to revalidate, because those
 // asset URLs stay the same when their contents change. A request receives
 // the headers of every rule that matches it, so these rules add X-Robots-Tag
 // to the /* headers; a second /* rule would replace the first instead.
-export function headersFile(environment: SiteEnvironment) {
-  return [
+//
+// Rules match the URL, not the status. Each bundle is therefore named, and any
+// other /assets/ URL is a miss that nothing may store: for a moment after a
+// deployment, servers still on the other release answer 404 for its bundles,
+// and a browser that kept that answer would stay broken until the next one.
+export function headersFile(
+  environment: SiteEnvironment,
+  bundles: readonly string[]
+) {
+  const rules = [
     '/*',
     '  Cache-Control: public, no-cache, must-revalidate',
     '  Referrer-Policy: strict-origin-when-cross-origin',
@@ -93,8 +104,14 @@ export function headersFile(environment: SiteEnvironment) {
     '',
     '/assets/*',
     '  ! Cache-Control',
-    '  Cache-Control: public, max-age=31536000, immutable',
+    '  Cache-Control: no-store',
     '',
+    ...bundles.flatMap(url => [
+      url,
+      '  ! Cache-Control',
+      '  Cache-Control: public, max-age=31536000, immutable',
+      '',
+    ]),
     // Staging already refuses crawlers everywhere, and repeating the header
     // there would send it twice.
     ...(environment === 'production'
@@ -104,7 +121,13 @@ export function headersFile(environment: SiteEnvironment) {
           '',
         ])
       : []),
-  ].join('\n');
+  ];
+  const count = rules.filter(line => line.startsWith('/')).length;
+  if (count > maxHeaderRules)
+    throw new Error(
+      `_headers needs ${count} rules; Cloudflare reads only ${maxHeaderRules}`
+    );
+  return rules.join('\n');
 }
 
 /**

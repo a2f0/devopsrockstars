@@ -217,6 +217,14 @@ account variable, and serializes deployments per environment. See
 [dependency maintenance](dependency-maintenance.md#deployment-preview-gate)
 for exact coverage, permissions, and the migration restriction.
 
+One Worker serves the site's pages and files, and Wrangler uploads the files
+before it publishes the version that uses them. Cloudflare's servers still change
+over at [slightly different moments](https://developers.cloudflare.com/workers/static-assets/routing/advanced/gradual-rollouts/),
+so right after a deployment a page can ask a server on the other release for a
+file and get a 404. Only the files in a release may be stored for a year; any
+other `/assets/` URL is sent with `no-store`, so reloading recovers. Before
+smoke-testing, wait until every `/assets/` file that the new pages use returns 200.
+
 See [Cloudflare setup](#cloudflare-setup) for Cloudflare provisioning,
 Terraform setup (state in Cloudflare R2, credentials and variables from the
 gitignored `.secrets` link to matrix-secrets), Worker identity changes, and the
