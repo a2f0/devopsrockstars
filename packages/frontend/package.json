@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@a2f0/ct-client": "0.1.8",
-    "@a2f0/skyline": "0.2.88",
+    "@a2f0/skyline": "0.2.90",
     "@devopsrockstars/diagnostics": "workspace:*",
     "@devopsrockstars/shared-types": "workspace:*",
     "@stripe/stripe-js": "10.5.1",
