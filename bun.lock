@@ -5,7 +5,7 @@
     "": {
       "name": "devopsrockstars",
       "devDependencies": {
-        "@a2f0/agent-tool": "0.1.118",
+        "@a2f0/agent-tool": "0.1.121",
         "@biomejs/biome": "2.6.12",
         "@sentry/cli": "3.8.4",
         "@tsconfig/strictest": "2.0.9",
@@ -77,7 +77,7 @@
     },
   },
   "packages": {
-    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.118", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-ygcoQmHdiI1N7onLxSnS1iwnde2hqrnft20M5r8eqJ12a8wfWto9zoQfIufv4bv+YQWJtob0v7mbrL5LugXy4A=="],
+    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.121", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-xYPJNfNRBZDgYMmNch9KVOZw8J9g5YzvIMGIqMcSlALcasoG4msOVyqk2h5ly23L6UOXKi1i15PTr+qSU0QxaQ=="],
 
     "@a2f0/ct-client": ["@a2f0/ct-client@0.1.8", "", {}, "sha512-0ZdCE7s9VWwXIo1AjC15GbluWsO9lNpoTs1EU6c2Y2yUu+Jk8dAOLIFhzXJlRhThDq80AxdiW9xQtMBZ796hrg=="],
 

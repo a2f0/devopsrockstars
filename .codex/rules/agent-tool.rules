@@ -1,6 +1,6 @@
 # Managed by agent-tool; regenerate with `agent-tool permissions install --apply`.
-# Only routine commands receive allow rules. Other commands keep the user's
-# approval and sandbox policies; explicit prompts would reject them in never mode.
+# Routine commands receive allow rules; direct merge/publish bypasses receive forbidden rules.
+# Other commands keep the user's approval and sandbox policies; explicit prompts would reject them in never mode.
 # A command whose --apply form asks gets no rule, since prefixes also match --apply.
 # Equal decisions group under the applied effect, not the read-only preview.
 
@@ -32,6 +32,7 @@ prefix_rule(pattern=["bun", "run", "agent-tool", "permissions", ["show", "check"
 prefix_rule(pattern=["bun", "run", "agent-tool", "proc", "list"], decision="allow", match=["bun run agent-tool proc list"])
 prefix_rule(pattern=["bun", "run", "agent-tool", "perf", "diff"], decision="allow", match=["bun run agent-tool perf diff"])
 prefix_rule(pattern=["bun", "run", "agent-tool", "screenshots", "status"], decision="allow", match=["bun run agent-tool screenshots status"])
+prefix_rule(pattern=["bun", "run", "agent-tool", "videos", "status"], decision="allow", match=["bun run agent-tool videos status"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", ["--help", "--version", "logs", "doctor", "state-machines", "checkVersions"]], decision="allow", match=["node_modules/.bin/agent-tool --help"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "runs", "list"], decision="allow", match=["node_modules/.bin/agent-tool runs list"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "config", "show"], decision="allow", match=["node_modules/.bin/agent-tool config show"])
@@ -59,6 +60,7 @@ prefix_rule(pattern=["node_modules/.bin/agent-tool", "permissions", ["show", "ch
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "proc", "list"], decision="allow", match=["node_modules/.bin/agent-tool proc list"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "perf", "diff"], decision="allow", match=["node_modules/.bin/agent-tool perf diff"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "screenshots", "status"], decision="allow", match=["node_modules/.bin/agent-tool screenshots status"])
+prefix_rule(pattern=["node_modules/.bin/agent-tool", "videos", "status"], decision="allow", match=["node_modules/.bin/agent-tool videos status"])
 prefix_rule(pattern=["agent-tool", ["--help", "--version", "logs", "doctor", "state-machines", "checkVersions"]], decision="allow", match=["agent-tool --help"])
 prefix_rule(pattern=["agent-tool", "runs", "list"], decision="allow", match=["agent-tool runs list"])
 prefix_rule(pattern=["agent-tool", "config", "show"], decision="allow", match=["agent-tool config show"])
@@ -86,6 +88,7 @@ prefix_rule(pattern=["agent-tool", "permissions", ["show", "check"]], decision="
 prefix_rule(pattern=["agent-tool", "proc", "list"], decision="allow", match=["agent-tool proc list"])
 prefix_rule(pattern=["agent-tool", "perf", "diff"], decision="allow", match=["agent-tool perf diff"])
 prefix_rule(pattern=["agent-tool", "screenshots", "status"], decision="allow", match=["agent-tool screenshots status"])
+prefix_rule(pattern=["agent-tool", "videos", "status"], decision="allow", match=["agent-tool videos status"])
 
 # local: Changes only this checkout: files, local branches, lockfile installs, and versions of declared or already-resolved dependencies.
 prefix_rule(pattern=["bun", "run", "agent-tool", "bun", ["install", "update", "remove", "test"]], decision="allow", match=["bun run agent-tool bun install"])
@@ -123,16 +126,19 @@ prefix_rule(pattern=["agent-tool", "bun", "x", ["biome", "knip", "markdownlint-c
 prefix_rule(pattern=["bun", "run", "agent-tool", "branch", "push"], decision="allow", match=["bun run agent-tool branch push"])
 prefix_rule(pattern=["bun", "run", "agent-tool", "pr", ["open", "cancel-runs"]], decision="allow", match=["bun run agent-tool pr open"])
 prefix_rule(pattern=["bun", "run", "agent-tool", "pr", "threads", ["reply", "resolve"]], decision="allow", match=["bun run agent-tool pr threads reply"])
+prefix_rule(pattern=["bun", "run", "agent-tool", "issue", "open"], decision="allow", match=["bun run agent-tool issue open"])
 prefix_rule(pattern=["bun", "run", "agent-tool", "repo", "cleanup"], decision="allow", match=["bun run agent-tool repo cleanup"])
 prefix_rule(pattern=["bun", "run", "agent-tool", "openPr"], decision="allow", match=["bun run agent-tool openPr"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "branch", "push"], decision="allow", match=["node_modules/.bin/agent-tool branch push"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "pr", ["open", "cancel-runs"]], decision="allow", match=["node_modules/.bin/agent-tool pr open"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "pr", "threads", ["reply", "resolve"]], decision="allow", match=["node_modules/.bin/agent-tool pr threads reply"])
+prefix_rule(pattern=["node_modules/.bin/agent-tool", "issue", "open"], decision="allow", match=["node_modules/.bin/agent-tool issue open"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "repo", "cleanup"], decision="allow", match=["node_modules/.bin/agent-tool repo cleanup"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "openPr"], decision="allow", match=["node_modules/.bin/agent-tool openPr"])
 prefix_rule(pattern=["agent-tool", "branch", "push"], decision="allow", match=["agent-tool branch push"])
 prefix_rule(pattern=["agent-tool", "pr", ["open", "cancel-runs"]], decision="allow", match=["agent-tool pr open"])
 prefix_rule(pattern=["agent-tool", "pr", "threads", ["reply", "resolve"]], decision="allow", match=["agent-tool pr threads reply"])
+prefix_rule(pattern=["agent-tool", "issue", "open"], decision="allow", match=["agent-tool issue open"])
 prefix_rule(pattern=["agent-tool", "repo", "cleanup"], decision="allow", match=["agent-tool repo cleanup"])
 prefix_rule(pattern=["agent-tool", "openPr"], decision="allow", match=["agent-tool openPr"])
 
@@ -140,3 +146,8 @@ prefix_rule(pattern=["agent-tool", "openPr"], decision="allow", match=["agent-to
 prefix_rule(pattern=["bun", "run", "agent-tool", "space", "--ensure"], decision="allow", match=["bun run agent-tool space --ensure"])
 prefix_rule(pattern=["node_modules/.bin/agent-tool", "space", "--ensure"], decision="allow", match=["node_modules/.bin/agent-tool space --ensure"])
 prefix_rule(pattern=["agent-tool", "space", "--ensure"], decision="allow", match=["agent-tool space --ensure"])
+
+# forbidden: Direct bypasses of reviewed-head merges and CI release workflows.
+prefix_rule(pattern=["gh", "pr", "merge"], decision="forbidden", justification="Use agent-tool pr merge so preflight and exact reviewed-head binding run.", match=["gh pr merge 1"])
+prefix_rule(pattern=["npm", "publish"], decision="forbidden", justification="Package publishes run from verified CI release workflows, not directly from an agent shell.", match=["npm publish"])
+prefix_rule(pattern=["bun", "publish"], decision="forbidden", justification="Package publishes run from verified CI release workflows, not directly from an agent shell.", match=["bun publish"])

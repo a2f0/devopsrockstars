@@ -46,6 +46,7 @@
       "Bash(bun run agent-tool proc list *)",
       "Bash(bun run agent-tool perf diff *)",
       "Bash(bun run agent-tool screenshots status *)",
+      "Bash(bun run agent-tool videos status *)",
       "Bash(bun run agent-tool bun install *)",
       "Bash(bun run agent-tool bun update *)",
       "Bash(bun run agent-tool bun remove *)",
@@ -68,6 +69,7 @@
       "Bash(bun run agent-tool pr cancel-runs *)",
       "Bash(bun run agent-tool pr threads reply *)",
       "Bash(bun run agent-tool pr threads resolve *)",
+      "Bash(bun run agent-tool issue open *)",
       "Bash(bun run agent-tool space --ensure *)",
       "Bash(bun run agent-tool repo cleanup *)",
       "Bash(bun run agent-tool checkVersions *)",
@@ -126,6 +128,7 @@
       "Bash(node_modules/.bin/agent-tool proc list *)",
       "Bash(node_modules/.bin/agent-tool perf diff *)",
       "Bash(node_modules/.bin/agent-tool screenshots status *)",
+      "Bash(node_modules/.bin/agent-tool videos status *)",
       "Bash(node_modules/.bin/agent-tool bun install *)",
       "Bash(node_modules/.bin/agent-tool bun update *)",
       "Bash(node_modules/.bin/agent-tool bun remove *)",
@@ -148,6 +151,7 @@
       "Bash(node_modules/.bin/agent-tool pr cancel-runs *)",
       "Bash(node_modules/.bin/agent-tool pr threads reply *)",
       "Bash(node_modules/.bin/agent-tool pr threads resolve *)",
+      "Bash(node_modules/.bin/agent-tool issue open *)",
       "Bash(node_modules/.bin/agent-tool space --ensure *)",
       "Bash(node_modules/.bin/agent-tool repo cleanup *)",
       "Bash(node_modules/.bin/agent-tool checkVersions *)",
@@ -206,6 +210,7 @@
       "Bash(agent-tool proc list *)",
       "Bash(agent-tool perf diff *)",
       "Bash(agent-tool screenshots status *)",
+      "Bash(agent-tool videos status *)",
       "Bash(agent-tool bun install *)",
       "Bash(agent-tool bun update *)",
       "Bash(agent-tool bun remove *)",
@@ -228,6 +233,7 @@
       "Bash(agent-tool pr cancel-runs *)",
       "Bash(agent-tool pr threads reply *)",
       "Bash(agent-tool pr threads resolve *)",
+      "Bash(agent-tool issue open *)",
       "Bash(agent-tool space --ensure *)",
       "Bash(agent-tool repo cleanup *)",
       "Bash(agent-tool checkVersions *)",
@@ -241,6 +247,14 @@
       "Bash(agent-tool bun x knip *)",
       "Bash(agent-tool bun x markdownlint-cli2 *)",
       "Bash(agent-tool bun x tsc *)"
+    ],
+    "deny": [
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish)",
+      "Bash(npm publish *)",
+      "Bash(bun publish)",
+      "Bash(bun publish *)"
     ]
   }
 }

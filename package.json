@@ -47,7 +47,7 @@
   "keywords": [],
   "author": "Dan Sullivan",
   "devDependencies": {
-    "@a2f0/agent-tool": "0.1.118",
+    "@a2f0/agent-tool": "0.1.121",
     "@biomejs/biome": "2.6.12",
     "@sentry/cli": "3.8.4",
     "@tsconfig/strictest": "2.0.9",
