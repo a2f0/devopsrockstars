@@ -41,7 +41,7 @@
       "version": "0.1.2",
       "dependencies": {
         "@a2f0/ct-client": "0.1.8",
-        "@a2f0/skyline": "0.2.88",
+        "@a2f0/skyline": "0.2.90",
         "@devopsrockstars/diagnostics": "workspace:*",
         "@devopsrockstars/shared-types": "workspace:*",
         "@stripe/stripe-js": "10.5.1",
@@ -81,7 +81,7 @@
 
     "@a2f0/ct-client": ["@a2f0/ct-client@0.1.8", "", {}, "sha512-0ZdCE7s9VWwXIo1AjC15GbluWsO9lNpoTs1EU6c2Y2yUu+Jk8dAOLIFhzXJlRhThDq80AxdiW9xQtMBZ796hrg=="],
 
-    "@a2f0/skyline": ["@a2f0/skyline@0.2.88", "", { "dependencies": { "@a2f0/ct-client": "0.1.8", "@types/three": ">=0.186.0 <0.189.0" }, "peerDependencies": { "three": ">=0.186.0 <0.189.0" }, "optionalPeers": ["three"] }, "sha512-hHS+mL97ZrTU7ROZVX9O/MfSoWTocj6eM2HdffM1U26Ol29TQUtrec6Q4GSF2FnKvVYU3TGd8TikwK16UgU2tw=="],
+    "@a2f0/skyline": ["@a2f0/skyline@0.2.90", "", { "dependencies": { "@a2f0/ct-client": "0.1.8", "@types/three": ">=0.186.0 <0.189.0" }, "peerDependencies": { "three": ">=0.186.0 <0.189.0" }, "optionalPeers": ["three"] }, "sha512-canf1XTsU/zGf0k6sKgSighbDafgxXgaV3TXd/SNF7enJBIqoPZpA/b+iZ1O53xPpNzHUfdi75Iwix8lI2hQVA=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "7.29.7", "js-tokens": "4.0.0", "picocolors": "1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
